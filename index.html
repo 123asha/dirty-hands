@@ -536,7 +536,7 @@ if (lenis) { if (window.ScrollTrigger) lenis.on('scroll', () => ScrollTrigger.up
   const h1 = one('.ttl .h1');
   // extra space before letters, matched to the layout (em): D i r t y _ H a n d s
   const KERN = [0, 0, .022, -.057];                       // the old kerning was made for the previous face; here only R is brought closer to T, so the gaps look even
-  h1.innerHTML = [...h1.textContent].map((c, i) => `<span class="ch" style="animation-delay:${200 + i * 50}ms${KERN[i] ? `;margin-left:${KERN[i]}em` : ''}">${c}</span>`).join('');
+  h1.innerHTML = [...h1.textContent].map((c, i) => `<span class="ch" style="animation-delay:${200 + i * 50}ms">${c}</span>`).join('');
 
   // ⌘G (Ctrl+G) turns the layout grid on and leaves it on; press again to hide it
   const grid = one('.grid');
@@ -2158,6 +2158,7 @@ if (lenis) { if (window.ScrollTrigger) lenis.on('scroll', () => ScrollTrigger.up
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   addEventListener('popstate', () => close('', true)); }   // the browser's Back closes it too
 </script>
+<script src="kern.js"></script>
 <script src="cookies.js"></script>
 <script src="film.js?v=4"></script>
 <script>
