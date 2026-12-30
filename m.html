@@ -4,19 +4,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 Dirty Hands. All rights reserved.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dirty Hands — interior ceramics studio</title>
 <meta name="description" content="Dirty Hands is a studio of interior ceramics: wall panels, mirrors, tables, sculptures and vases, made by hand by Lisa and Karen for homes, restaurants and public spaces.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dirty Hands">
 <meta property="og:title" content="Dirty Hands — interior ceramics studio">
 <meta property="og:description" content="Dirty Hands is a studio of interior ceramics: wall panels, mirrors, tables, sculptures and vases, made by hand by Lisa and Karen for homes, restaurants and public spaces.">
-<meta property="og:url" content="https://123asha.github.io/dirty-hands/">
-<meta property="og:image" content="https://123asha.github.io/dirty-hands/photos/og.jpg">
+<meta property="og:url" content="https://dirtyhands.space/">
+<meta property="og:image" content="https://dirtyhands.space/photos/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.addEventListener("gesturestart",(e=>e.preventDefault())),document.addEventListener("dblclick",(e=>e.preventDefault()),{passive:!1});</script>
 <script>innerWidth>=768&&location.replace("#order"===location.hash?"shop.html":"./"+location.hash);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
@@ -29,7 +28,7 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: light; } }
   :root[data-theme="dark"] { color-scheme: light; }
   * { box-sizing: border-box; }
-  html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+  html { touch-action: auto; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
   [id] { scroll-margin-top: calc(var(--s5) + env(safe-area-inset-top)); }
   body { margin: 0; background: #fff; color: #000; font-family: "CoFo Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: var(--t); line-height: var(--lh); letter-spacing: -.01em; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   a { color: inherit; text-decoration: none; }
@@ -56,7 +55,7 @@
 
   /* first screen: the categories as a horizontal slider of signed pictures, then the title rising letter by letter */
   .hero { position: relative; height: 100svh; min-height: 520px; padding: calc(var(--s5) + env(safe-area-inset-top)) 0 0; }   /* the first screen: the slider at the top, the studio in the middle, the title at the bottom */
-  .strip { display: flex; gap: 6px; overscroll-behavior-x: contain; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--m); scroll-padding: 0 var(--m); scrollbar-width: none; perspective: 1100px; perspective-origin: 50% 50%; touch-action: pan-x; }
+  .strip { display: flex; gap: 6px; overscroll-behavior-x: contain; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--m); scroll-padding: 0 var(--m); scrollbar-width: none; perspective: 1100px; perspective-origin: 50% 50%; touch-action: pan-x pinch-zoom; }
   .strip::-webkit-scrollbar { display: none; }
   .cat { flex: none; width: 38vw; scroll-snap-align: start; text-align: left; }
   .cat i { display: block; aspect-ratio: 4 / 5; background: #ecebe9 50% 48% / 170% auto no-repeat; }
@@ -203,7 +202,7 @@
   .gal { flex: none; position: relative; height: 48vh; margin-top: var(--s3); }
   .cv .ico { display: block; width: 56px; height: 56px; margin: 0 auto var(--s2); overflow: visible; }   /* a small outline over the text, redrawn as the slider turns */
   .cv .ico path { fill: none; stroke: #9a9a9a; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }   /* drawn as one line, never a black blot */
-  .track { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 6px; height: 100%; overscroll-behavior-x: contain; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 0 22vw; scrollbar-width: none; perspective: 1100px; perspective-origin: 50% 50%; touch-action: pan-x; }
+  .track { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 6px; height: 100%; overscroll-behavior-x: contain; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 0 22vw; scrollbar-width: none; perspective: 1100px; perspective-origin: 50% 50%; touch-action: pan-x pinch-zoom; }
   .track::-webkit-scrollbar { display: none; }
   .track .fr { flex: none; display: block; max-height: 100%; scroll-snap-align: center; isolation: isolate; }
   .track .fr.grey { background: #f2f2f2; } .track .fr.grey img { mix-blend-mode: multiply; }   /* a photo on white stands on the cards' grey: the white multiplied into it, the work untouched */
@@ -211,7 +210,7 @@
   .cv .mid { flex: 1; display: grid; place-content: center; padding: var(--s2) var(--m); text-align: center; }
 
   /* order: the title on three shelves; the works stand on them and go round as the shelves are swiped; a tap lets the next work fall onto a free place; a black silhouette stands in the text and the lines bend round it */
-  .shelves { border-top: 1px solid var(--rule); margin-top: 0; touch-action: pan-y; }
+  .shelves { border-top: 1px solid var(--rule); margin-top: 0; touch-action: pan-y pinch-zoom; }
   .shelf { position: relative; height: 17vw; border-bottom: 1px solid var(--rule); overflow: hidden; }
   .shelf .h { position: absolute; top: 50%; translate: 0 -50%; font-size: var(--h2); white-space: nowrap; z-index: 2; }
   .shelf:nth-child(1) .h { left: var(--m); } .shelf:nth-child(2) .h { right: var(--m); } .shelf:nth-child(3) .h { left: var(--m); }
@@ -237,12 +236,12 @@
   .cssda img { display: block; width: 100%; height: auto; border-radius: 50%; }
   .cssda:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>
-<link rel="canonical" href="https://123asha.github.io/dirty-hands/">
+<link rel="canonical" href="https://dirtyhands.space/">
 <meta property="og:locale" content="en_US">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Dirty Hands", "alternateName": "DirtyHands", "description": "Studio of interior ceramics: wall panels, mirrors, tables, sculptures and vases made by hand for homes, restaurants and public spaces.", "url": "https://123asha.github.io/dirty-hands/", "logo": "https://123asha.github.io/dirty-hands/icon-512.png", "image": "https://123asha.github.io/dirty-hands/photos/og.jpg", "email": "order@dirtyhands.ru", "foundingDate": "2019", "founder": [{"@type": "Person", "name": "Elizaveta Martirosyan"}, {"@type": "Person", "name": "Karen Yuzbashyan"}], "sameAs": ["https://dirtyhands.ru"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Dirty Hands", "alternateName": "DirtyHands", "description": "Studio of interior ceramics: wall panels, mirrors, tables, sculptures and vases made by hand for homes, restaurants and public spaces.", "url": "https://dirtyhands.space/", "logo": "https://dirtyhands.space/icon-512.png", "image": "https://dirtyhands.space/photos/og.jpg", "email": "order@dirtyhands.ru", "foundingDate": "2019", "founder": [{"@type": "Person", "name": "Elizaveta Martirosyan"}, {"@type": "Person", "name": "Karen Yuzbashyan"}], "sameAs": ["https://dirtyhands.ru"]}</script>
 </head>
 <body>
 <a class="cssda" href="https://www.cssdesignawards.com/sites/dirty-hands-interior-ceramics/50724/" target="_blank" rel="noopener noreferrer">
@@ -309,8 +308,8 @@
 <button type="button" class="x" id="close" aria-label="Close" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
 
 <script>window.clayFast=!0;</script>
-<script src="clay.js?v=10"></script>
-<script src="sound.js?v=19"></script>
+<script src="clay.js?v=11"></script>
+<script src="sound.js?v=20"></script>
 <script src="gym-gl.js"></script>
 <script src="outline.js"></script>
 <script>window.preDone=new Promise((t=>{const e=document.querySelector(".pre");if(!e||"function"!=typeof makeClay)return e&&e.remove(),t();document.documentElement.style.overflow="hidden",window.preDone;const n=e.querySelector("canvas"),r=Math.round(1*innerWidth),o=Math.round(1*innerHeight),a=makeClay({cv:n,w:r,h:o}),h=Math.min(140,.17*innerHeight,innerWidth/3),i=.95*h,s=.48*h,c=(innerWidth-(2*i+s))/2,m=innerHeight/2-h/2,l=m+h,u=(t,e)=>t+Math.random()*(e-t),M=()=>u(-.14,.14)*h,d=(t,e,n,r)=>{const o=Math.max(2,Math.ceil(Math.hypot(n-t,r-e)/10));return Array.from({length:o+1},((a,h)=>[t+(n-t)*h/o,e+(r-e)*h/o]))},y=c+i+s,p=[d(c+M(),m+M(),c+M(),l+M()),[[c+M(),m+M()],...((t,e,n,r)=>{const o=u(.85,1.15),a=u(.8,1.1);return Array.from({length:25},((h,i)=>{const s=-Math.PI/2+Math.PI*i/24,c=i<12?o:a;return[t+Math.cos(s)*n*c,e+Math.sin(s)*r*u(.95,1.05)]}))})(c+.1*i,m+h/2+.5*M(),i*u(.8,1),h/2)]],g=m+h*u(.35,.62),f=[d(y+M(),m+M(),y+M(),l+M()+u(0,.25)*h),d(y+i+M(),m+M()-u(0,.25)*h,y+i+M(),l+M()+u(0,.3)*h),d(y-u(10,40),g+.4*M(),y+i+u(10,50),g+.6*M())],w=[...p,...f].map((t=>((t,e)=>{const n=(()=>{const t=u(0,6.3),e=u(0,6.3),n=u(4,9),r=u(2,5);return o=>[Math.sin(5.1*o+t)*n+Math.sin(11*o+e)*r*.5,Math.cos(4.3*o+e)*n*.7]})(),r=t.length,[o,a]=t[r-2],[h,i]=t[r-1],s=Math.hypot(h-o,i-a)||1,c=Array.from({length:4},((t,n)=>[h+(h-o)/s*e*(n+1)/4,i+(i-a)/s*e*(n+1)/4]));return((t,e)=>{const n=t[0][0],r=t[0][1];return t.map((([t,o])=>{const a=t-n,h=o-r;return[n+a*Math.cos(e)-h*Math.sin(e),r+a*Math.sin(e)+h*Math.cos(e)]}))})([...t,...c],u(-.2,.2)).map((([t,e],r,o)=>{const[a,h]=n(r/o.length);return[t+a,e+h]}))})(t,u(18,70)).map((([t,e])=>[t+.2*(innerHeight/2-e),e]))));{let t=1e9,e=-1e9,n=1e9,r=-1e9;[...p,...f].forEach((o=>o.forEach((([o,a])=>{o+=.2*(innerHeight/2-a),t=Math.min(t,o),e=Math.max(e,o),n=Math.min(n,a),r=Math.max(r,a)}))));const o=innerWidth/2-(t+e)/2,a=innerHeight/2-(n+r)/2;w.forEach((t=>t.forEach((t=>{t[0]+=o,t[1]+=a}))))}const v=w.map((t=>t.slice(1).reduce(((e,n,r)=>e+Math.hypot(n[0]-t[r][0],n[1]-t[r][1])),0))).reduce(((t,e)=>t+e),0);let E=0,k=0,H=null,x=0;const b=performance.now();!function n(r){const o=Math.min(1,(r-b)/1500);if((t=>{for(;E<w.length&&x<t;){const t=w[E];0===k&&(H=a.finger(1*t[0][0],1*t[0][1],{size:1*(1+.25*Math.random())*h/170,load:1.6+.4*Math.random(),ang:.5*(Math.random()-.5)}),a.print(H),k=1);const[e,n]=t[k-1],[r,o]=t[k],i=Math.hypot(r-e,o-n);i>0&&(H.x=1*e,H.y=1*n,H=a.autoSmear(H,(r-e)/i,(o-n)/i,Math.max(2,1*i),.986)),x+=i,k++,k>=t.length&&(E++,k=0)}})((o<.5?2*o*o:1-Math.pow(-2*o+2,2)/2)*v+(o>=1?1:0)),a.render(),o<1)return requestAnimationFrame(n);setTimeout((()=>{e.classList.add("going"),e.style.pointerEvents="none",e.style.transition="background-color .6s cubic-bezier(.4, 0, .2, 1)",e.style.backgroundColor="transparent",document.documentElement.style.overflow="",t(),a.soak?a.soak(0,(()=>e.remove())):(e.style.transition="opacity 1.2s ease",e.style.opacity=0,setTimeout((()=>e.remove()),1300))}),750)}(b)}));</script>
