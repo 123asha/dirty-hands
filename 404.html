@@ -87,7 +87,7 @@
 <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <script>{ const grid = document.querySelector('.grid'); try { if (sessionStorage.getItem('grid') === '1') grid.classList.add('on'); } catch (e) {}   // the grid stays on or off from page to page
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.code === 'KeyG') { e.preventDefault(); if (!e.repeat) { const on = grid.classList.toggle('on'); try { sessionStorage.setItem('grid', on ? '1' : '0'); } catch (er) {} } } }); }</script>
-<script src="sound.js?v=19"></script>
+<script src="sound.js?v=20"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 <script type="module">
   // ---- the clay mirror: the camera sees the visitor's hands and eyes (only those) and the page models them in dark clay, larger than life, as real objects in space: every bone of a finger a smooth capsule, the palm a full rounded body, the eyes almond-shaped with the iris standing out; a soft light from the upper left and their shadow on the white. Fired, they turn to light bisque and fall to the foot of the screen. Nothing leaves the computer.

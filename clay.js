@@ -315,14 +315,6 @@ function dot(xc, yc, rad, load) {
   });
 }
 
-function specks(x, y, spread, n, big = 1.4) {
-  return;   // flying specks are switched off
-  for (let j = 0; j < n; j++) {
-    const a = Math.random() * Math.PI * 2, d = spread * rnd(0.9, 2.2);
-    dot(x + Math.cos(a) * d, y + Math.sin(a) * d, rnd(0.45, big), rnd(0.6, 1.2));
-  }
-}
-
 function drip(x, y, len, w, load) {
   for (let s = 0; s < len; s += 1.2) {
     const taper = 1 - (s / len) * 0.45;
@@ -355,7 +347,6 @@ const variants = [
   { name: 'Жирный отпечаток', run(x, y) {
       const f = finger(x, y, { load: rnd(1.6, 2.0), fill: 0.5 });
       print(f);
-      if (Math.random() < 0.5) specks(x, y, f.rx, irnd(1, 4));
       return [f];
   } },
   { name: 'Хват', run(x, y) {
@@ -389,7 +380,6 @@ const variants = [
       blob(x + rnd(-6, 6), y + rnd(-6, 6), rnd(14, 22), rnd(1.6, 2.3), 0.35);
       const f = finger(x, y, { load: 1.2, dry: 0.05 });
       print(f);
-      specks(x, y, 26, irnd(5, 10));
       return [f];
   } },
   { name: 'Ладонь', run(x, y) {
@@ -473,7 +463,6 @@ const variants = [
                          { ang: base + o * 0.2 + rnd(-0.08, 0.08), size: o > 0 ? rnd(0.98, 1.08) : rnd(0.9, 1.0), load: rnd(1.2, 1.6) });
         print(f); out.push(f);
       }
-      if (Math.random() < 0.4) specks(x, y, 30, (Math.random() * 3) | 0);
       return out;
   } },
   { name: 'Длинные пальцы', run(x, y) {

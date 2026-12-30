@@ -1,7 +1,7 @@
 // Dirty Hands: the sound of the pages, made in the browser (no files). Needs a <button class="snd"> with an svg path inside; starts on the first click anywhere.
 // Globals for the page: sndBtn, setSound(on), muffle(on) (a view is open: the filter goes down), soundNudge(k) (a rustle of air, 0..1), breeze(k) (a steady breeze, 0..1), whisper(k) (a breath of air).
 // ---- sound: a very light, calm museum background made in the browser (no files): a soft D major chord held and breathing, a little air, and a long room around it. Off until the switch is pressed; inside a view (a category, a case, the Story) it goes muffled, as if behind a wall
-const sndBtn = document.querySelector('.snd'); let sBreeze = null, sBreezeBp = null, sWhisper = null, sBake = null, sPan = null, sGust = 0, sLeafBuf = null, sLeafOut = null, actx = null, sMaster = null, sLp = null, sOn = false, sInside = false, sInG = null, sWob = null, sSw = null, sBp = null;
+const sndBtn = document.querySelector('.snd'); let sBreeze = null, sBreezeBp = null, sWhisper = null, sPan = null, sGust = 0, sLeafBuf = null, sLeafOut = null, actx = null, sMaster = null, sLp = null, sOn = false, sSw = null, sBp = null;
 function startSound() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // on the iPhone: play as sound, not as a ringtone the silent switch would mute
   const C = actx = new (window.AudioContext || window.webkitAudioContext)();
@@ -22,11 +22,6 @@ function startSound() {
       const g = (k === 0 ? .022 : .009) / (1 + k * .15); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + 3); e.gain.setValueAtTime(g, t + BAR - 1); e.gain.linearRampToValueAtTime(0, t + BAR + 3);   // slow in, and it lets go while the next one comes
       o.connect(e); e.connect(padLp); o.start(t); o.stop(t + BAR + 3.2); }));
     bar++; setTimeout(chord, BAR * 1000); })();
-  const hzm = m => 440 * Math.pow(2, (m - 69) / 12);
-  { const l = C.createOscillator(); sWob = C.createGain(); sWob.gain.value = 0; l.frequency.value = .07; l.connect(sWob); sWob.connect(sLp.frequency); l.start(); }   // inside a view the muffled room drifts very slowly
-  // inside a view the chord moves to F major with its seventh and ninth, softer and closer: the same bright museum, one room further in
-  { sInG = C.createGain(); sInG.gain.value = 0; const padLp = C.createBiquadFilter(); padLp.type = 'lowpass'; padLp.frequency.value = 800; padLp.Q.value = .5; padLp.connect(sInG); sInG.connect(sMaster); sInG.connect(rv);
-    [[41, .05], [53, .03], [57, .022], [64, .014], [67, .008]].forEach(([m, g], k) => { const o = C.createOscillator(), og = C.createGain(), l = C.createOscillator(), lg = C.createGain(); o.type = 'sine'; o.frequency.value = hzm(m); og.gain.value = g; l.frequency.value = .02 + k * .007; lg.gain.value = g * .08; l.connect(lg); lg.connect(og.gain); o.connect(og); og.connect(padLp); o.start(); l.start(); }); }
   // pink noise (softer than white, the colour of real wind), four seconds long so the loop is never heard
   const nb = C.createBuffer(2, C.sampleRate * 4, C.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = nb.getChannelData(ch); let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
     for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852; b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898; d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362) * .11; b6 = w * .115926; } }
@@ -52,7 +47,7 @@ function startSound() {
   // clay baking in the kiln: a faint hot hiss and a thick scatter of tiny dry pops, like slip drying and sizzling on a hot surface; it swells and settles slowly, under everything else
   { const hs = C.createBufferSource(); hs.buffer = nb; hs.loop = true; const hp = C.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3500; const hg = C.createGain(); hg.gain.value = .0046;
     const lf = C.createOscillator(), lg = C.createGain(); lf.frequency.value = .07; lg.gain.value = .0032; lf.connect(lg); lg.connect(hg.gain); lf.start();   // the heat breathes
-    hs.connect(hp); hp.connect(hg); hg.connect(bus); hs.start(); sBake = lf; }
+    hs.connect(hp); hp.connect(hg); hg.connect(bus); hs.start(); }
   (function bake() { const t = C.currentTime, heat = .55 + .45 * Math.sin(t * .44) * Math.sin(t * .13), n = Math.random() < heat * .6 ? 1 + Math.floor(Math.random() * 2 * heat) : 0;
     for (let i = 0; i < n; i++) pop(t + Math.random() * .04, .006 + Math.random() * .016 * heat);   // light, in the background, but heard
     setTimeout(bake, 40 + Math.random() * 70); })();
@@ -112,9 +107,8 @@ function soundNudge(v) {                                               // a swip
   if (t - (soundNudge._l || 0) < .15) return; soundNudge._l = t;   // a scroll sends many events: one handful of leaves at most every 150 ms
   const n = 3 + Math.round(9 * k); for (let i = 0; i < n; i++) leaf(t + .03 + Math.random() * (.2 + .3 * k), .025 + .035 * k);   // and a handful of leaves stirred by it
 }
-function muffle(on) { sInside = on; if (!sLp) return; const t = actx.currentTime; sLp.frequency.cancelScheduledValues(t); sLp.frequency.setValueAtTime(sLp.frequency.value, t); sLp.frequency.exponentialRampToValueAtTime(on ? 85 : 2600, t + .9);   // inside: as if the door had closed and the room were heard through it if (sOn) { sMaster.gain.cancelScheduledValues(t); sMaster.gain.setValueAtTime(sMaster.gain.value, t); sMaster.gain.linearRampToValueAtTime(on ? .58 : 1.7, t + .9); }   /* inside a view: as if a door were shut, the room heard through it, low and quieter */ sLp.Q.cancelScheduledValues(t); sLp.Q.setValueAtTime(sLp.Q.value, t); sLp.Q.linearRampToValueAtTime(on ? .9 : .5, t + 1.2);
-  sWob.gain.cancelScheduledValues(t); sWob.gain.setValueAtTime(sWob.gain.value, t); sWob.gain.linearRampToValueAtTime(0, t + 1.5);
-  sInG.gain.cancelScheduledValues(t); sInG.gain.setValueAtTime(sInG.gain.value, t); sInG.gain.linearRampToValueAtTime(0, t + 2); }   // inside: softer and closer, an octave lower, with a warm fifth under it
+function muffle(on) { if (!sLp) return; const t = actx.currentTime; sLp.frequency.cancelScheduledValues(t); sLp.frequency.setValueAtTime(sLp.frequency.value, t); sLp.frequency.exponentialRampToValueAtTime(on ? 85 : 2600, t + .9);   // inside: as if the door had closed and the room were heard through it if (sOn) { sMaster.gain.cancelScheduledValues(t); sMaster.gain.setValueAtTime(sMaster.gain.value, t); sMaster.gain.linearRampToValueAtTime(on ? .58 : 1.7, t + .9); }   /* inside a view: as if a door were shut, the room heard through it, low and quieter */ sLp.Q.cancelScheduledValues(t); sLp.Q.setValueAtTime(sLp.Q.value, t); sLp.Q.linearRampToValueAtTime(on ? .9 : .5, t + 1.2);
+}
 const wave = sndBtn.querySelector('path');
 function waveLoop(now = performance.now()) {                            // the line moves like a slow wave while the sound plays and lies flat again when it stops
   const L = (wave.ownerSVGElement && wave.ownerSVGElement.viewBox.baseVal.width) || 24;   // as long as its icon
