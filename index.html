@@ -300,10 +300,8 @@
   .sflow { pointer-events: none; }
   .sflow .sl { position: absolute; left: 0; white-space: pre; font-size: var(--t18); line-height: calc(19 * var(--u)); letter-spacing: -.01em; }   /* over the Story paragraphs the pointer itself says More, as it says Close over an open view */
   .cssda { position: fixed; right: calc(20 * var(--u)); bottom: calc(20 * var(--u)); width: clamp(68px, 6.5vw, 100px); z-index: 110; }
-  .cssda.raised, body:has(.endttl) .cssda { bottom: calc(255 * var(--u)); }
   .cssda { border-radius: 50%; }
-  @media (prefers-reduced-motion: no-preference) { .cssda { transition: bottom .35s ease; } }
-  .cssda img { display: block; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 1px 5px #0002; }
+  .cssda img { display: block; width: 100%; height: auto; border-radius: 50%; }
   .cssda:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>
 <link rel="stylesheet" href="links.css">
@@ -317,7 +315,7 @@
 <style>html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }   /* the page scrolls smoothly on its own (Lenis): no system scrollbar, so on every system the grid has its full width and its right margin */</style>
 </head>
 <body>
-<a class="cssda raised" href="https://www.cssdesignawards.com/sites/dirty-hands-interior-ceramics/50724/" target="_blank" rel="noopener noreferrer">
+<a class="cssda" href="https://www.cssdesignawards.com/sites/dirty-hands-interior-ceramics/50724/" target="_blank" rel="noopener noreferrer">
   <img src="cssda-wotd-white.svg" width="90" height="90" alt="CSS Design Awards — Website of the Day, December 8, 2026">
 </a>
 <div class="pre" aria-hidden="true"><canvas></canvas><p class="pre-hint">Click anywhere — better with sound</p></div>
@@ -2172,14 +2170,6 @@ if (lenis) { if (window.ScrollTrigger) lenis.on('scroll', () => ScrollTrigger.up
 <script src="film.js?v=4"></script>
 <script>
   { const aw = document.querySelector('.aw'); if (aw) { aw.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i)); const o = new IntersectionObserver(es => { const e = es[0]; if (e.isIntersecting) aw.classList.add('on'); else if (e.boundingClientRect.top > 0) aw.classList.remove('on'); }, { rootMargin: '0px 0px -12% 0px' }); o.observe(aw); } }   // the awards rise in one after another as they come up with the scroll, and go again when scrolled back below, as the other text does
-</script>
-<script>
-  // Keep the award above the oversized wordmark while it is in view.
-  (() => {
-    const badge = document.querySelector('.cssda');
-    new IntersectionObserver(([entry]) => badge.classList.toggle('raised', entry.isIntersecting))
-      .observe(document.querySelector('.ttl .h1'));
-  })();
 </script>
 </body>
 </html>

@@ -233,10 +233,8 @@
   @media (max-width: 359px) { .snd span { display: none; } }   /* the narrowest phones: the sound switch keeps only its wave, the menu has room */
   .cssda { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); width: 56px; z-index: 45; }
   body:has(.ck) .cssda { visibility: hidden; }
-  .cssda.raised { bottom: calc(66vw + 48px); }
   .cssda { border-radius: 50%; }
-  @media (prefers-reduced-motion: no-preference) { .cssda { transition: bottom .35s ease; } }
-  .cssda img { display: block; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 1px 5px #0002; }
+  .cssda img { display: block; width: 100%; height: auto; border-radius: 50%; }
   .cssda:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>
 <link rel="canonical" href="https://123asha.github.io/dirty-hands/">
@@ -247,7 +245,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Dirty Hands", "alternateName": "DirtyHands", "description": "Studio of interior ceramics: wall panels, mirrors, tables, sculptures and vases made by hand for homes, restaurants and public spaces.", "url": "https://123asha.github.io/dirty-hands/", "logo": "https://123asha.github.io/dirty-hands/icon-512.png", "image": "https://123asha.github.io/dirty-hands/photos/og.jpg", "email": "order@dirtyhands.ru", "foundingDate": "2019", "founder": [{"@type": "Person", "name": "Elizaveta Martirosyan"}, {"@type": "Person", "name": "Karen Yuzbashyan"}], "sameAs": ["https://dirtyhands.ru"]}</script>
 </head>
 <body>
-<a class="cssda raised" href="https://www.cssdesignawards.com/sites/dirty-hands-interior-ceramics/50724/" target="_blank" rel="noopener noreferrer">
+<a class="cssda" href="https://www.cssdesignawards.com/sites/dirty-hands-interior-ceramics/50724/" target="_blank" rel="noopener noreferrer">
   <img src="cssda-wotd-white.svg" width="90" height="90" alt="CSS Design Awards — Website of the Day, December 8, 2026">
 </a>
 <div class="pre" aria-hidden="true"><canvas></canvas><p class="pre-hint">Tap anywhere — better with sound</p></div>
@@ -741,14 +739,6 @@ window.preDone = new Promise(done => {
 <script src="film.js?v=4"></script>
 <script>
   { const aw = document.querySelector('.aw'); if (aw) { aw.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i)); const o = new IntersectionObserver(es => { const e = es[0]; if (e.isIntersecting) aw.classList.add('on'); else if (e.boundingClientRect.top > 0) aw.classList.remove('on'); }, { rootMargin: '0px 0px -12% 0px' }); o.observe(aw); } }   // the awards come in one after another once they are in sight
-</script>
-<script>
-  // Keep the award above the oversized wordmark while it is in view.
-  (() => {
-    const badge = document.querySelector('.cssda');
-    new IntersectionObserver(([entry]) => badge.classList.toggle('raised', entry.isIntersecting))
-      .observe(document.querySelector('.ttl'));
-  })();
 </script>
 </body>
 </html>
